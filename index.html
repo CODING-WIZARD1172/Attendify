@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>School Attendance System</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"
+    />
+  </head>
+  <body>
+    <header>
+      <div class="logo">
+        <i class="fas fa-school"></i>
+        <h1>Attendify</h1>
+      </div>
+      <nav>
+        <button id="logout-btn" class="hidden">
+          <i class="fas fa-sign-out-alt"></i> Logout
+        </button>
+      </nav>
+    </header>
+
+    <main>
+      <section id="role-selection" class="active">
+        <div class="card">
+          <h2>Welcome! Select Your Role</h2>
+          <div class="role-buttons">
+            <button id="teacher-role-btn" class="role-btn">
+              <i class="fas fa-chalkboard-teacher"></i> Teacher
+            </button>
+            <button id="student-role-btn" class="role-btn">
+              <i class="fas fa-user-graduate"></i> Student
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <section id="teacher-login" class="hidden">
+        <div class="card">
+          <h2>Teacher Login</h2>
+          <form id="teacher-login-form">
+            <div class="input-group">
+              <label for="teacher-username"
+                ><i class="fas fa-user"></i> Username</label
+              >
+              <input type="text" id="teacher-username" required />
+            </div>
+            <div class="input-group">
+              <label for="teacher-password"
+                ><i class="fas fa-lock"></i> Password</label
+              >
+              <input type="password" id="teacher-password" required />
+            </div>
+            <button type="submit">Login</button>
+          </form>
+          <button id="teacher-back-btn" class="back-btn">
+            <i class="fas fa-arrow-left"></i> Back
+          </button>
+        </div>
+      </section>
+
+      <section id="teacher-dashboard" class="hidden">
+        <div class="image-area">
+          <i class="fas fa-chart-line"></i> Placeholder for Attendance Trends
+          Chart
+        </div>
+        <div class="card">
+          <h2>Teacher Dashboard</h2>
+          <div class="dashboard-controls">
+            <div class="control-item">
+              <label for="timer-input">Attendance Timer (mins):</label>
+              <input type="number" id="timer-input" value="10" min="1" />
+            </div>
+            <button id="start-attendance-btn">
+              <i class="fas fa-play"></i> Start Attendance
+            </button>
+            <button id="stop-attendance-btn" class="hidden">
+              <i class="fas fa-stop-circle"></i> Stop Attendance
+            </button>
+          </div>
+          <div id="countdown-display" class="countdown-display"></div>
+          <div id="attendance-status-message"></div>
+        </div>
+
+        <div class="card">
+          <h3><i class="fas fa-clipboard-list"></i> Live Attendance</h3>
+          <table id="live-attendance-table">
+            <thead>
+              <tr>
+                <th>Student ID</th>
+                <th>Name</th>
+                <th>Time</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="student-login" class="hidden">
+        <div class="card">
+          <h2>Student Login</h2>
+          <form id="student-login-form">
+            <div class="input-group">
+              <label for="student-id"
+                ><i class="fas fa-user-tag"></i> Student ID</label
+              >
+              <input type="text" id="student-id" required />
+            </div>
+            <div class="input-group">
+              <label for="student-password"
+                ><i class="fas fa-lock"></i> Password</label
+              >
+              <input type="password" id="student-password" required />
+            </div>
+            <button type="submit">Login</button>
+          </form>
+          <button id="student-back-btn" class="back-btn">
+            <i class="fas fa-arrow-left"></i> Back
+          </button>
+        </div>
+      </section>
+
+      <section id="student-dashboard" class="hidden">
+        <div class="image-area">
+          <i class="fas fa-calendar-check"></i> Placeholder for Your Progress
+        </div>
+        <div class="card">
+          <h2>Student Dashboard</h2>
+          <div id="attendance-box" class="attendance-box hidden">
+            <h3><i class="fas fa-fingerprint"></i> Mark Your Attendance</h3>
+            <div id="student-countdown" class="countdown-display"></div>
+            <div class="step-container">
+              <button id="face-scan-btn" class="action-btn">
+                <i class="fas fa-camera"></i> Face Scan
+              </button>
+              <span id="face-status" class="status-icon"></span>
+            </div>
+            <div class="step-container">
+              <button id="location-verify-btn" class="action-btn">
+                <i class="fas fa-map-marker-alt"></i> Verify Location
+              </button>
+              <span id="location-status" class="status-icon"></span>
+            </div>
+            <div class="step-container">
+              <input
+                type="text"
+                id="attendance-code-input"
+                placeholder="Enter attendance code"
+              />
+              <button id="submit-code-btn" class="action-btn">
+                <i class="fas fa-check"></i> Submit Code
+              </button>
+              <span id="code-status" class="status-icon"></span>
+            </div>
+          </div>
+          <button id="check-history-btn" class="main-btn">
+            <i class="fas fa-history"></i> Check My History
+          </button>
+        </div>
+
+        <div id="history-card" class="card hidden">
+          <h3><i class="fas fa-calendar-alt"></i> Your Attendance History</h3>
+          <ul id="student-history-list"></ul>
+        </div>
+      </section>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
